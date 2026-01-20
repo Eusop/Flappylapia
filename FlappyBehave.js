@@ -59,9 +59,33 @@ window.onload = function(){
 
     requestAnimationFrame(update);
     setInterval(placeHooks, 1500);
-    this.document.addEventListener("keydown", moveTilapia);
-}   
+    document.addEventListener("keydown", moveTilapia);
+    
+    // Add mobile touch support
+    board.addEventListener("touchstart", function(e) {
+        e.preventDefault(); // Prevent scrolling
+        velocityY = -6;
 
+        if (gameOver){
+            tilapia.y = tilapiaY;
+            hookArray = [];
+            score = 0;
+            gameOver = false;
+        }
+    });
+    
+    // Add click support for desktop
+    board.addEventListener("click", function() {
+        velocityY = -6;
+
+        if (gameOver){
+            tilapia.y = tilapiaY;
+            hookArray = [];
+            score = 0;
+            gameOver = false;
+        }
+    });
+}
 
 
 function update(){
@@ -148,7 +172,7 @@ function placeHooks(){
 }
 
 function moveTilapia(e){
-    if (e.code == "Space" || e.code == "ArrowUp" || e.code == "click"){
+    if (e.code == "Space" || e.code == "ArrowUp"){
         velocityY = -6;
 
         if (gameOver){
@@ -181,3 +205,4 @@ function detectCollision(a, b) {
         fishBox.y + fishBox.height > obstacleBox.y;
 
 }
+
