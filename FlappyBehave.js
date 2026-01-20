@@ -148,7 +148,7 @@ function placeHooks(){
 }
 
 function moveTilapia(e){
-    if (e.code == "Space" || e.code == "ArrowUp"){
+    if (e.code == "Space" || e.code == "ArrowUp" || e.code == "click"){
         velocityY = -6;
 
         if (gameOver){
@@ -179,4 +179,5 @@ function detectCollision(a, b) {
         fishBox.x + fishBox.width > obstacleBox.x &&
         fishBox.y < obstacleBox.y + obstacleBox.height &&
         fishBox.y + fishBox.height > obstacleBox.y;
+
 }
